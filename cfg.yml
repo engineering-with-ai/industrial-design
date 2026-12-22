@@ -1,0 +1,16 @@
+# Coaster design inputs. Quantity strings, e.g. "100 mm". null = not chosen yet.
+# Build, validate and tests refuse to run on null.
+coaster:
+  # Key into sim/materials.py: aluminum_6061 or baltic_birch.
+  material: aluminum_6061
+  # Must be a stock thickness the shop sells for this material, see sim/materials.py.
+  thickness: "0.250 in"
+  side: "100 mm"
+  corner_radius: "8 mm"
+  hole_diameter: "8 mm"
+  hole_count: 8
+  # Hole centres sit on this circle, centred on the coaster.
+  hole_circle_diameter: "60 mm"
+# Looks and feel are the owner's call. Print the prototype (output/prototype/), hold it,
+# then write "YYYY-MM-DD <name>" here. poe fab refuses to write shop files while this is null.
+prototype_signoff: null

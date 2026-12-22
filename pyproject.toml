@@ -1,0 +1,39 @@
+[project]
+name = "industrial-design"
+version = "1.0.0-beta"
+requires-python = "==3.13.2"
+dependencies = [
+    "pint>=0.24.0",
+    "uncertainties>=3.2.0",
+    "pydantic>=2.9.2",
+    "pyyaml>=6.0.2",
+    "cadquery>=2.7.0",
+    "ezdxf>=1.3.0",
+    "bpy==5.2.3",
+]
+
+[dependency-groups]
+dev = [
+    "black[d]>=26.3.1",
+    "poethepoet>=0.32.0",
+    "pytest>=8.3.4",
+    "ruff>=0.8.4",
+    "pytest-cov>=6.0.0",
+    "pip>=25.1.1",
+]
+
+[tool.poe.tasks]
+format = "black ."
+lint = "ruff check"
+checks = ["format", "lint"]
+sim = "pytest -vv sim/"
+cover = "pytest -vv --cov sim/"
+validate-model = { cmd = "python cad/model/validate_model.py", env = { PYTHONPATH = "." } }
+build = { cmd = "python cad/model/build.py", env = { PYTHONPATH = "." } }
+drawing = { cmd = "python cad/drawing/build.py", env = { PYTHONPATH = "." } }
+render = { cmd = "python cad/render/build.py", env = { PYTHONPATH = "." } }
+fab = { cmd = "python cad/model/fab.py", env = { PYTHONPATH = "." } }
+inspect-model = "bash -c 'nohup freecad cad/coaster.step &>/dev/null &'"
+
+[tool.coverage.run]
+omit = ["*/test_*.py"]
